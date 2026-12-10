@@ -53,3 +53,474 @@
   color: #64748b;
   line-height: 1.2;
 }
+
+/* Alineación simétrica exacta entre la tarjeta fría (izq) y los 6 sellos (der) en desktop */
+@media (min-width: 992px) {
+  .product-top-row > [class*="col-lg-6"] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-top-row .producudetails_content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-top-row .frost-shelf-strip {
+    margin-top: auto;
+    padding-top: 0;
+    min-height: 102px;
+    height: 102px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-top-row .product_img {
+    margin-bottom: 10px;
+  }
+
+  .product-top-row .koky-seals-grid {
+    margin-top: auto;
+    min-height: 102px;
+    align-content: space-between;
+  }
+
+  .product-top-row .add_to_cart {
+    margin: 20px 0 18px !important;
+  }
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* Galería principal y miniaturas (base desktop idéntica + responsive limpio) */
+.product-thumbs-col {
+  flex: 0 0 100px;
+}
+
+.product-thumb-img {
+  height: 100px;
+  object-fit: cover;
+  border: 1px solid #f1f1f1;
+  cursor: pointer;
+}
+
+.product-main-col {
+  flex: 1;
+  margin-left: 15px;
+  position: relative;
+  min-width: 0;
+}
+
+.product-main-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+/* Sellos oficiales Koky (grilla 3 × 2 debajo del botón Añadir, alineada con la base izquierda) */
+.koky-seals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 126px));
+  justify-content: space-between;
+  row-gap: 12px;
+  column-gap: 12px;
+  width: 100%;
+  margin-top: 24px;
+  align-items: center;
+}
+
+.koky-seal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* Escenario de foto principal + cortina escáner de vidrio con condensación */
+.big_img_stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+}
+
+.cold-scanner-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    180deg,
+    rgba(244, 250, 254, 0.72) 0%,
+    rgba(250, 253, 255, 0.80) 55%,
+    rgba(255, 255, 255, 0.86) 100%
+  );
+  backdrop-filter: blur(5px) saturate(108%);
+  -webkit-backdrop-filter: blur(5px) saturate(108%);
+  border-top: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 -4px 18px rgba(3, 38, 44, 0.14);
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+
+.cold-scanner-overlay.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cold-scanner-droplets {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/img/cold-glass-mask.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.95;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cold-scanner-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 20px 16px;
+}
+
+.cold-scanner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(3, 38, 44, 0.14);
+}
+
+.cold-scanner-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #03262c;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
+}
+
+.cold-scanner-close {
+  background: rgba(3, 38, 44, 0.08);
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #03262c;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cold-scanner-close:hover {
+  background: rgba(3, 38, 44, 0.16);
+  transform: scale(1.06);
+}
+
+.cold-scanner-body {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cold-scanner-body p {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.3px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: #03262c;
+  margin-bottom: 10px;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.cold-scanner-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Botón Consumo ideal debajo de la imagen principal con máscara fría/condensación */
+.frost-shelf-strip {
+  display: block;
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: 0 0 8px 8px;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.18s ease;
+}
+
+.frost-shelf-strip:focus {
+  outline: none;
+}
+
+.frost-shelf-strip:focus-visible {
+  outline: 2px solid #03262c;
+  outline-offset: 2px;
+}
+
+.frost-shelf-bg {
+  position: absolute;
+  inset: -10px;
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  transform: scaleY(-1);
+  filter: blur(3.5px) saturate(105%) brightness(1.06);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.frost-shelf-droplets {
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/img/cold-glass-mask.webp');
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.75;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.frost-shelf-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.40) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(235, 248, 255, 0.34) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(246, 251, 255, 0.46) 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 8px rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  transition: background 0.2s ease;
+}
+
+.frost-shelf-strip:hover .frost-shelf-veil {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(242, 250, 255, 0.56) 100%);
+}
+
+.frost-shelf-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #03262c;
+  text-shadow:
+    0 0 10px rgba(255, 255, 255, 0.96),
+    0 1px 2px rgba(255, 255, 255, 0.95);
+}
+
+.frost-shelf-line {
+  display: block;
+}
+
+.frost-shelf-label {
+  font-weight: 700;
+  color: #03262c;
+  margin-right: 4px;
+}
+
+.frost-shelf-value {
+  font-weight: 500;
+  color: #0f2f36;
+}
+
+.frost-shelf-cta {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #03262c;
+  letter-spacing: 0.2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(3, 38, 44, 0.45);
+}
+
+.frost-shelf-strip:hover .frost-shelf-cta {
+  text-decoration-color: #03262c;
+}
+
+.conservation-tab-summary {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #03262c;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.conservation-tab-paragraph {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE COMPLETO (Laptop mediana, Tablet, Celular grande y pequeño)
+   ========================================================================== */
+
+/* Laptop mediana / Tablet horizontal (992px - 1199px) */
+@media (max-width: 1199.98px) and (min-width: 992px) {
+  .koky-seals-grid {
+    grid-template-columns: repeat(3, minmax(0, 120px));
+    justify-content: space-between;
+    column-gap: 10px;
+  }
+}
+
+/* Tablet vertical (768px - 991px) */
+@media (max-width: 991.98px) {
+  .product_details .producudetails_content {
+    margin-top: 28px;
+  }
+
+  .koky-seals-grid {
+    grid-template-columns: repeat(3, minmax(0, 140px));
+    justify-content: space-evenly;
+    row-gap: 14px;
+    column-gap: 12px;
+    margin-top: 26px;
+  }
+}
+
+/* Celulares (hasta 767px) */
+@media (max-width: 767.98px) {
+  .product_img {
+    flex-direction: column-reverse !important;
+  }
+
+  .product-main-col {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+
+  .big_img_stage,
+  .product-main-img {
+    height: 290px;
+  }
+
+  .product-thumbs-col {
+    flex: none !important;
+    width: 100% !important;
+    margin-right: 0 !important;
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .product-thumb-img {
+    height: 82px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .cold-scanner-content {
+    padding: 14px 16px 12px;
+  }
+
+  .cold-scanner-title {
+    font-size: 17px;
+  }
+
+  .cold-scanner-body p {
+    font-size: 12.8px;
+    line-height: 1.5;
+  }
+
+  .frost-shelf-content {
+    padding: 11px 12px;
+    font-size: 12.5px;
+  }
+
+  .product_details .producudetails_content {
+    margin-top: 24px;
+  }
+
+  .add_to_cart {
+    align-items: center;
+    gap: 14px;
+  }
+
+  .add_to_cart .btn.ml-5 {
+    margin-left: 0 !important;
+  }
+
+  .nav_custom {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .nav_custom .nav-link-custom {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+/* Smartphones estándar y pequeños (hasta 575px — 320px a 575px) */
+@media (max-width: 575.98px) {
+  .koky-seals-grid {
+    grid-template-columns: repeat(2, minmax(0, 145px));
+    justify-content: space-evenly;
+    row-gap: 10px;
+    column-gap: 10px;
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .big_img_stage,
+  .product-main-img {
+    height: 265px;
+  }
+
+  .product-thumb-img {
+    height: 70px !important;
+  }
+
+  .koky-seals-grid {
+    grid-template-columns: repeat(2, minmax(0, 132px));
+    column-gap: 8px;
+  }
+}

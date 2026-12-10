@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" width="360" height="128" role="img" aria-label="SIN GLUTEN">
+  <defs>
+    <clipPath id="pill-gluten">
+      <rect x="8" y="12" width="264" height="104" rx="22" ry="22"/>
+    </clipPath>
+    <clipPath id="circle-inner-gluten">
+      <circle cx="294" cy="64" r="49"/>
+    </clipPath>
+  </defs>
+
+  <!-- Cuerpo principal del sello -->
+  <g clip-path="url(#pill-gluten)">
+    <rect x="8" y="12" width="264" height="104" fill="#FFFFFF"/>
+    <rect x="8" y="12" width="264" height="46" fill="#03262c"/>
+  </g>
+  <rect x="8" y="12" width="264" height="104" rx="22" ry="22" fill="none" stroke="#03262c" stroke-width="7"/>
+
+  <!-- Textos centrados en la zona izquierda (x=14 a x=230, centro=122) -->
+  <text x="122" y="44" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="800" font-size="27" letter-spacing="0.4" fill="#FFFFFF">SIN</text>
+  <text x="122" y="97" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="900" font-size="36" letter-spacing="0.2" fill="#03262c">GLUTEN</text>
+
+  <!-- Halo blanco que separa el sello del medallón circular -->
+  <circle cx="294" cy="64" r="61" fill="#FFFFFF"/>
+
+  <!-- Fondo blanco interior del medallón + ícono recortado al círculo interior -->
+  <circle cx="294" cy="64" r="53" fill="#FFFFFF"/>
+  <g clip-path="url(#circle-inner-gluten)">
+    
+      <g transform="translate(294, 64)">
+        <line x1="-42" y1="-42" x2="42" y2="42" stroke="#03262c" stroke-width="8" stroke-linecap="round"/>
+        <g stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" fill="#FFFFFF">
+          <path d="M0,-33 C5,-26 5,-19 0,-14 C-5,-19 -5,-26 0,-33 Z"/>
+          <path d="M-2,-12 C-12,-16 -17,-9 -14,0 C-7,-1 -2,-5 -2,-12 Z"/>
+          <path d="M2,-12 C12,-16 17,-9 14,0 C7,-1 2,-5 2,-12 Z"/>
+          <path d="M-2,2 C-12,-2 -17,5 -14,14 C-7,13 -2,9 -2,2 Z"/>
+          <path d="M2,2 C12,-2 17,5 14,14 C7,13 2,9 2,2 Z"/>
+          <path d="M-2,16 C-12,12 -17,19 -14,28 C-7,27 -2,23 -2,16 Z"/>
+          <path d="M2,16 C12,12 17,19 14,28 C7,27 2,23 2,16 Z"/>
+        </g>
+        <g fill="#03262c">
+          <path d="M0,-33 C5,-26 5,-19 0,-14 C-5,-19 -5,-26 0,-33 Z"/>
+          <path d="M-2,-12 C-12,-16 -17,-9 -14,0 C-7,-1 -2,-5 -2,-12 Z"/>
+          <path d="M2,-12 C12,-16 17,-9 14,0 C7,-1 2,-5 2,-12 Z"/>
+          <path d="M-2,2 C-12,-2 -17,5 -14,14 C-7,13 -2,9 -2,2 Z"/>
+          <path d="M2,2 C12,-2 17,5 14,14 C7,13 2,9 2,2 Z"/>
+          <path d="M-2,16 C-12,12 -17,19 -14,28 C-7,27 -2,23 -2,16 Z"/>
+          <path d="M2,16 C12,12 17,19 14,28 C7,27 2,23 2,16 Z"/>
+          <rect x="-2" y="24" width="4" height="11" rx="2"/>
+        </g>
+      </g>
+  </g>
+
+  <!-- Anillo verde exterior del medallón (siempre limpio encima) -->
+  <circle cx="294" cy="64" r="53" fill="none" stroke="#03262c" stroke-width="8"/>
+</svg>

@@ -53,6 +53,7 @@ export class ProductdetailsComponent implements OnInit, AfterViewChecked {
         // RESET TOTAL: Limpiamos datos y bandera para que el HTML se vacíe
         this.productItems = [];
         this.slickInicializado = false;
+        this.showConservation = false;
         
         this.obtenerDetallesPorSlug(slug);
         this.cargarRelacionados(slug);
@@ -410,9 +411,23 @@ private inicializarSlickNativo() {
 }
   changeImage(url: any) {
     this.activeImage = url;
+    this.showConservation = false;
   }
 
   selectedDeliveryMode: 'today' | 'tomorrow' = 'today';
+  showConservation: boolean = false;
+
+  toggleConservation(): void {
+    this.showConservation = !this.showConservation;
+  }
+
+  get conservationParagraphs(): string[] {
+    if (!this.product?.conservation) return [];
+    return String(this.product.conservation)
+      .split(/\n\s*\n/)
+      .map((p: string) => p.trim())
+      .filter((p: string) => p.length > 0);
+  }
 
   get isAvailableTodayLive(): boolean {
     return isPlatformBrowser(this.platformId) && 

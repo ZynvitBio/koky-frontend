@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" width="360" height="128" role="img" aria-label="SOYA NON-GMO NO TRANSGÉNICA">
+  <defs>
+    <clipPath id="pill-nongmo">
+      <rect x="8" y="12" width="264" height="104" rx="22" ry="22"/>
+    </clipPath>
+    <clipPath id="circle-inner-nongmo">
+      <circle cx="294" cy="64" r="49"/>
+    </clipPath>
+  </defs>
+
+  <!-- Cuerpo principal del sello -->
+  <g clip-path="url(#pill-nongmo)">
+    <rect x="8" y="12" width="264" height="104" fill="#FFFFFF"/>
+    <rect x="8" y="12" width="264" height="46" fill="#03262c"/>
+  </g>
+  <rect x="8" y="12" width="264" height="104" rx="22" ry="22" fill="none" stroke="#03262c" stroke-width="7"/>
+
+  <!-- Textos centrados en la zona izquierda (x=14 a x=230, centro=122) -->
+  <text x="122" y="44" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="800" font-size="21" letter-spacing="0.4" fill="#FFFFFF">SOYA NON-GMO</text>
+  <text x="122" y="93" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="900" font-size="21" letter-spacing="0" fill="#03262c">NO TRANSGÉNICA</text>
+
+  <!-- Halo blanco que separa el sello del medallón circular -->
+  <circle cx="294" cy="64" r="61" fill="#FFFFFF"/>
+
+  <!-- Fondo blanco interior del medallón + ícono recortado al círculo interior -->
+  <circle cx="294" cy="64" r="53" fill="#FFFFFF"/>
+  <g clip-path="url(#circle-inner-nongmo)">
+    
+      <!-- Doble hélice ADN con barra diagonal de prohibición (estilo referencia GMO FREE) -->
+      <g transform="translate(294, 64)">
+        <!-- Barra diagonal de prohibición detrás -->
+        <line x1="-42" y1="-42" x2="42" y2="42" stroke="#03262c" stroke-width="8" stroke-linecap="round"/>
+        <!-- Halo blanco detrás de la doble hélice y su centro ovalado para corte limpio -->
+        <path d="M0,-22 C16,-14 16,14 0,22 C-16,14 -16,-14 0,-22 Z" fill="#FFFFFF"/>
+        <g fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M-16,-33 C-10,-20 14,-14 14,0 C14,14 -10,20 -16,33 C-8,22 18,16 18,0 C18,-16 -8,-22 -16,-33 Z"/>
+          <path d="M16,-33 C10,-20 -14,-14 -14,0 C-14,14 10,20 16,33 C8,22 -18,16 -18,0 C-18,-16 8,-22 16,-33 Z"/>
+        </g>
+        <!-- Hebra 1 (cinta ahusada de ADN) -->
+        <path d="M-15,-33 C-10,-21 12,-14 12,0 C12,14 -10,21 -15,33 C-6,23 18,17 18,0 C18,-17 -6,-23 -15,-33 Z" fill="#03262c"/>
+        <!-- Pequeño corte blanco en los cruces para efecto entrelazado -->
+        <path d="M15,-33 C10,-21 -12,-14 -12,0 C-12,14 10,21 15,33 C6,23 -18,17 -18,0 C-18,-17 6,-23 15,-33 Z" fill="#03262c" stroke="#FFFFFF" stroke-width="1.6"/>
+        <path d="M15,-33 C10,-21 -12,-14 -12,0 C-12,14 10,21 15,33 C6,23 -18,17 -18,0 C-18,-17 6,-23 15,-33 Z" fill="#03262c"/>
+      </g>
+  </g>
+
+  <!-- Anillo verde exterior del medallón (siempre limpio encima) -->
+  <circle cx="294" cy="64" r="53" fill="none" stroke="#03262c" stroke-width="8"/>
+</svg>

@@ -20,30 +20,68 @@
     <!-- PRODUCT DETAILS PART START -->
 <div class="product_details" *ngIf="product">
     <div class="container">
-        <div class="row">
+        <div class="row product-top-row">
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
    <div class="product_img d-flex">
-  <div class="small_img" style="flex: 0 0 100px;">
+  <div class="small_img product-thumbs-col">
     <ng-container *ngFor="let img of getMiniaturas()">
-        <img class="w-100 mb-2" 
+        <img class="w-100 mb-2 product-thumb-img" 
              [src]="img" 
              (click)="changeImage(img)" 
-             style="height: 100px; object-fit: cover; border: 1px solid #f1f1f1; cursor: pointer;" 
              alt="galería" />
     </ng-container>
 </div>
 
-    <div class="big_img" style="flex: 1; margin-left: 15px; position: relative;">
-        <span *ngIf="isSemiduro(product)" 
-              class="promo-detail-badge">
-          🎉 +100g GRATIS · Ahora 600g
-        </span>
-        <img [src]="activeImage" 
-             class="w-100 img-fluid" 
-             style="height: 320px; object-fit: cover;" 
-             [alt]="product.name" />
+    <div class="big_img product-main-col">
+        <div class="big_img_stage">
+            <span *ngIf="isSemiduro(product)" 
+                  class="promo-detail-badge">
+              🎉 +100g GRATIS · Ahora 600g
+            </span>
+            <img [src]="activeImage" 
+                 class="w-100 img-fluid d-block product-main-img" 
+                 [alt]="product.name" />
+
+            <!-- CORTINA ESCÁNER DE VIDRIO CON CONDENSACIÓN SOBRE LA FOTO -->
+            <div *ngIf="product.conservation"
+                 class="cold-scanner-overlay"
+                 [class.open]="showConservation"
+                 [attr.aria-hidden]="!showConservation">
+              <div class="cold-scanner-droplets"></div>
+              <div class="cold-scanner-content">
+                <div class="cold-scanner-header">
+                  <span class="cold-scanner-title">¿Cómo conservar este producto?</span>
+                  <button type="button" class="cold-scanner-close" (click)="toggleConservation()" aria-label="Cerrar conservación">✕</button>
+                </div>
+                <div class="cold-scanner-body">
+                  <p *ngFor="let paragraph of conservationParagraphs">{{ paragraph }}</p>
+                </div>
+              </div>
+            </div>
+        </div>
     </div>
 </div>
+
+        <!-- BOTÓN CONSUMO IDEAL + DISPARADOR DE ESCÁNER FRÍO (ANCHO COMPLETO DE LA COLUMNA IZQUIERDA) -->
+        <button *ngIf="product.shelfLife || product.conservation"
+                type="button"
+                class="frost-shelf-strip"
+                [class.is-open]="showConservation"
+                (click)="toggleConservation()"
+                [attr.aria-expanded]="showConservation">
+          <span class="frost-shelf-bg" [style.background-image]="'url(' + activeImage + ')'"></span>
+          <span class="frost-shelf-droplets"></span>
+          <span class="frost-shelf-veil"></span>
+          <span class="frost-shelf-content">
+            <span *ngIf="product.shelfLife" class="frost-shelf-line">
+              <span class="frost-shelf-label">Consumo ideal:</span>
+              <span class="frost-shelf-value">{{ product.shelfLife }}</span>
+            </span>
+            <span *ngIf="product.conservation" class="frost-shelf-cta">
+              {{ showConservation ? 'Ocultar conservación' : '¿Cómo conservar este producto?' }}
+            </span>
+          </span>
+        </button>
 </div>
 
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
@@ -58,37 +96,13 @@
                             <li><p class="mb-0"><strong>{{ averageRating }}</strong> <span class="text-secondary">({{ reviewCount }} Opiniones de clientes)</span></p></li>
                         </ul>
                     </div>
-                    <strong>{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</strong>
-                     <strong><del>{{product.oldPrice | currency:'COP':'symbol-narrow':'1.0-0' }} </del></strong>
-                     {{ product.contentPerUnit }}{{ product.unitAbbreviation }}
-                     <span *ngIf="isSemiduro(product)"
-                           class="detail-gram-pill">
-                       $28/g · Fresco hecho contra pedido
-                     </span>
-                    
-                    <!-- BANNER PROMO TOFU SEMIDURO -->
-                    <div *ngIf="isSemiduro(product)" 
-                         class="promo-detail-box my-3 p-3 rounded">
-                      <div class="d-flex align-items-center gap-2">
-                        <span class="promo-box-icon">🎉</span>
-                        <div>
-                          <strong class="d-block promo-box-title">¡Nuevo tamaño: 600g al mismo precio!</strong>
-                          <span class="promo-box-text">Aumentamos de 500g a 600g (+100g adicionales gratis) manteniendo los $16.800 COP habituales. <strong>El mejor precio por gramo de Bogotá ($28/g)</strong> en tofu fresco artesanal hecho contra pedido.</span>
-                        </div>
-                      </div>
+                    <div class="product-price-row">
+                      <strong>{{ product.price | currency:'COP':'symbol-narrow':'1.0-0' }}</strong>
+                      <strong><del>{{product.oldPrice | currency:'COP':'symbol-narrow':'1.0-0' }} </del></strong>
+                      <span>{{ product.contentPerUnit }}{{ product.unitAbbreviation }}</span>
                     </div>
                     
                     <p>{{ product.shortDescription }}</p>
-
-                    <!-- BADGES DE SALUD Y SEO LOCAL -->
-                    <div class="product_features_badges d-flex flex-wrap gap-2 my-3" style="gap: 8px;">
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-leaf text-success me-1"></i> 100% Vegano</span>
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-check-circled text-primary me-1"></i> Sin Gluten</span>
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-seed text-success me-1"></i> Soya No Transgénica (Non-GMO)</span>
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-muscle-weight text-warning me-1"></i> Alto en Proteína Vegetal</span>
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-shield text-info me-1"></i> Sin Conservantes</span>
-                      <span class="badge bg-light text-dark border p-2" style="font-weight: 500; font-size: 13px;"><i class="icofont-location-pin text-danger me-1"></i> Venta Directa en Bogotá</span>
-                    </div>
 
                     <!-- Selector de Lote / Entrega cuando availableToday es true -->
                     <div class="delivery-batch-choice mb-3" *ngIf="isAvailableTodayLive">
@@ -119,6 +133,16 @@
                     <div *ngIf="isBrowser && (product.stock || 0) === 0" class="mt-3">
                         <span class="badge bg-danger p-2" style="font-size: 15px; font-weight: 600;">⚠️ Producto Temporalmente Agotado</span>
                     </div>
+
+                    <!-- SELLOS DE CALIDAD KOKY (3 × 2 DEBAJO DE AÑADIR) -->
+                    <div class="koky-seals-grid">
+                      <img class="koky-seal-img" src="assets/img/badges/01-vegano.svg" alt="100% Vegano" width="360" height="128" loading="lazy" />
+                      <img class="koky-seal-img" src="assets/img/badges/02-sin-gluten.svg" alt="Sin Gluten" width="360" height="128" loading="lazy" />
+                      <img class="koky-seal-img" src="assets/img/badges/03-soya-no-transgenica.svg" alt="Soya No Transgénica (Non-GMO)" width="360" height="128" loading="lazy" />
+                      <img class="koky-seal-img" src="assets/img/badges/04-proteina-vegetal.svg" alt="Alto en Proteína Vegetal" width="360" height="128" loading="lazy" />
+                      <img class="koky-seal-img" src="assets/img/badges/05-sin-conservantes.svg" alt="Sin Conservantes" width="360" height="128" loading="lazy" />
+                      <img class="koky-seal-img" src="assets/img/badges/06-venta-directa-bogota.svg" alt="Venta Directa en Bogotá" width="360" height="128" loading="lazy" />
+                    </div>
                 </div>
             </div>
         </div>
@@ -147,6 +171,9 @@
                     <li class="nav-item" role="presentation">
                         <a class="nav-link nav-link-custom" id="information-tab" data-toggle="tab" href="#information" role="tab" aria-controls="information" aria-selected="false">INFORMACIÓN</a>
                     </li>
+                    <li class="nav-item" role="presentation" *ngIf="product.conservation || product.shelfLife">
+                        <a class="nav-link nav-link-custom" id="conservation-tab" data-toggle="tab" href="#conservation" role="tab" aria-controls="conservation" aria-selected="false">CONSERVACIÓN</a>
+                    </li>
                     <li class="nav-item" role="presentation">
                         <a class="nav-link nav-link-custom" id="review-tab" data-toggle="tab" href="#review" role="tab" aria-controls="review" aria-selected="false">RESEÑAS ({{ reviewCount }})</a>
                     </li>
@@ -172,6 +199,15 @@
                                 <li><strong>Medida:</strong> {{ product.unitMeasure }}</li>
                                 <li *ngIf="product.brand"><strong>Marca:</strong> {{ product.brand }}</li>
                             </ul>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="conservation" role="tabpanel" aria-labelledby="conservation-tab" *ngIf="product.conservation || product.shelfLife">
+                        <div class="mt-4 conservation-tab-box">
+                            <p *ngIf="product.shelfLife" class="conservation-tab-summary">
+                              <strong>Consumo ideal:</strong> {{ product.shelfLife }}
+                            </p>
+                            <p *ngFor="let paragraph of conservationParagraphs" class="conservation-tab-paragraph">{{ paragraph }}</p>
                         </div>
                     </div>
 

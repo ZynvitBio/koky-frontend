@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 128" width="360" height="128" role="img" aria-label="100% VEGANO">
+  <defs>
+    <clipPath id="pill-vegano">
+      <rect x="8" y="12" width="264" height="104" rx="22" ry="22"/>
+    </clipPath>
+    <clipPath id="circle-inner-vegano">
+      <circle cx="294" cy="64" r="49"/>
+    </clipPath>
+  </defs>
+
+  <!-- Cuerpo principal del sello -->
+  <g clip-path="url(#pill-vegano)">
+    <rect x="8" y="12" width="264" height="104" fill="#FFFFFF"/>
+    <rect x="8" y="12" width="264" height="46" fill="#03262c"/>
+  </g>
+  <rect x="8" y="12" width="264" height="104" rx="22" ry="22" fill="none" stroke="#03262c" stroke-width="7"/>
+
+  <!-- Textos centrados en la zona izquierda (x=14 a x=230, centro=122) -->
+  <text x="122" y="44" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="800" font-size="27" letter-spacing="0.4" fill="#FFFFFF">100%</text>
+  <text x="122" y="97" text-anchor="middle" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="900" font-size="36" letter-spacing="0.2" fill="#03262c">VEGANO</text>
+
+  <!-- Halo blanco que separa el sello del medallón circular -->
+  <circle cx="294" cy="64" r="61" fill="#FFFFFF"/>
+
+  <!-- Fondo blanco interior del medallón + ícono recortado al círculo interior -->
+  <circle cx="294" cy="64" r="53" fill="#FFFFFF"/>
+  <g clip-path="url(#circle-inner-vegano)">
+    
+      <g transform="translate(294, 64)">
+        <path d="M-2,22 C-2,2 8,-19 28,-25 C26,-3 16,13 -2,17 Z" fill="#03262c"/>
+        <path d="M-3,17 C-19,11 -28,-3 -26,-17 C-12,-15 -3,-3 -3,17 Z" fill="#03262c"/>
+        <path d="M-3,15 C-4,23 -7,29 -11,33" fill="none" stroke="#03262c" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M1,12 C8,1 15,-8 21,-16" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M-5,10 C-11,3 -16,-4 -20,-10" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+  </g>
+
+  <!-- Anillo verde exterior del medallón (siempre limpio encima) -->
+  <circle cx="294" cy="64" r="53" fill="none" stroke="#03262c" stroke-width="8"/>
+</svg>

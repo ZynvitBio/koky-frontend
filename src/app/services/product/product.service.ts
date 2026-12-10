@@ -84,6 +84,8 @@ export class ProductService {
     shortDescription: attrs.shortDescription,
     longDescription: attrs.longDescription,
     benefits: attrs.benefits,
+    shelfLife: attrs.shelfLife || '',
+    conservation: attrs.conservation || '',
     sku: attrs.sku,
     unitAbbreviation: attrs.unitAbbreviation,
     contentPerUnit: attrs.contentPerUnit,
