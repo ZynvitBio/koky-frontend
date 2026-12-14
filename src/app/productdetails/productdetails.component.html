@@ -62,26 +62,47 @@
     </div>
 </div>
 
-        <!-- BOTÓN CONSUMO IDEAL + DISPARADOR DE ESCÁNER FRÍO (ANCHO COMPLETO DE LA COLUMNA IZQUIERDA) -->
-        <button *ngIf="product.shelfLife || product.conservation"
-                type="button"
-                class="frost-shelf-strip"
-                [class.is-open]="showConservation"
-                (click)="toggleConservation()"
-                [attr.aria-expanded]="showConservation">
-          <span class="frost-shelf-bg" [style.background-image]="'url(' + activeImage + ')'"></span>
-          <span class="frost-shelf-droplets"></span>
-          <span class="frost-shelf-veil"></span>
-          <span class="frost-shelf-content">
-            <span *ngIf="product.shelfLife" class="frost-shelf-line">
-              <span class="frost-shelf-label">Consumo ideal:</span>
-              <span class="frost-shelf-value">{{ product.shelfLife }}</span>
+        <!-- FILA INFERIOR IZQUIERDA: BOTÓN CÓMO CONSERVAR (DEBAJO DE MINIATURAS) + TARJETA FRÍA (DEBAJO DE FOTO PRINCIPAL) -->
+        <div *ngIf="product.shelfLife || product.conservation" class="left-bottom-row">
+          <button *ngIf="product.conservation"
+                  type="button"
+                  class="conservar-icon-btn"
+                  [class.is-open]="showConservation"
+                  (click)="toggleConservation()"
+                  [attr.aria-expanded]="showConservation"
+                  [attr.aria-label]="showConservation ? 'Ocultar información de conservación' : 'Ver cómo conservar este producto'">
+            <span class="conservar-btn-top">
+              <img src="assets/img/icon-conservar-koky.svg"
+                   alt=""
+                   aria-hidden="true"
+                   class="conservar-btn-icon"
+                   width="46"
+                   height="46" />
             </span>
-            <span *ngIf="product.conservation" class="frost-shelf-cta">
-              {{ showConservation ? 'Ocultar conservación' : '¿Cómo conservar este producto?' }}
+            <span class="conservar-btn-bar">
+              <ng-container *ngIf="!showConservation; else hideLabel">
+                <span>¿CÓMO</span>
+                <span>CONSERVAR?</span>
+              </ng-container>
+              <ng-template #hideLabel>
+                <span>OCULTAR</span>
+              </ng-template>
             </span>
-          </span>
-        </button>
+          </button>
+
+          <div *ngIf="product.shelfLife" class="frost-shelf-strip">
+            <span class="frost-shelf-bg" [style.background-image]="'url(' + activeImage + ')'"></span>
+            <span class="frost-shelf-droplets"></span>
+            <span class="frost-shelf-veil"></span>
+            <span class="frost-shelf-content">
+              <span class="frost-shelf-headline">
+                <span class="frost-shelf-eyebrow">{{ shelfCardInfo.eyebrow }}:</span>
+                <span class="frost-shelf-duration">{{ shelfCardInfo.duration }}</span>
+              </span>
+              <span class="frost-shelf-subtitle">{{ shelfCardInfo.subtitle }}</span>
+            </span>
+          </div>
+        </div>
 </div>
 
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">

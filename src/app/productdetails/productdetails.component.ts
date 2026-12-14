@@ -429,6 +429,41 @@ private inicializarSlickNativo() {
       .filter((p: string) => p.length > 0);
   }
 
+  get shelfCardInfo(): { eyebrow: string; duration: string; subtitle: string } {
+    const raw = String(this.product?.shelfLife || '').trim();
+    const lower = raw.toLowerCase();
+
+    let duration = raw;
+    const rangeMatch = raw.match(/(\d+)\s*(?:a|-|–)\s*(\d+)\s*d[ií]as/i);
+    const upToMatch = raw.match(/hasta\s*(\d+)\s*d[ií]as/i);
+    if (rangeMatch) {
+      duration = `${rangeMatch[1]}–${rangeMatch[2]} días`;
+    } else if (upToMatch) {
+      duration = `Hasta ${upToMatch[1]} días`;
+    } else if (lower.includes('meses')) {
+      duration = 'Varios meses';
+    }
+
+    let subtitle = 'Conservación refrigerada';
+    if (lower.includes('deshidratad')) {
+      subtitle = 'Producto deshidratado · Mantener seco';
+    } else if (lower.includes('hervid')) {
+      subtitle = 'Conservación refrigerada · Tip de hervido +4–5 días';
+    } else if (lower.includes('agua limpia')) {
+      subtitle = 'Conservación en agua limpia · También congelable';
+    } else if (lower.includes('no se recomienda congelar')) {
+      subtitle = 'Conservación refrigerada · No se recomienda congelar';
+    } else if (lower.includes('congel')) {
+      subtitle = 'Conservación refrigerada · También congelable';
+    }
+
+    return {
+      eyebrow: 'Duración en nevera',
+      duration,
+      subtitle
+    };
+  }
+
   get isAvailableTodayLive(): boolean {
     return isPlatformBrowser(this.platformId) && 
            this.product?.availableToday === true && 
