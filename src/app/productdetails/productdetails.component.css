@@ -226,6 +226,27 @@
   pointer-events: none;
 }
 
+.cold-scanner-overlay.is-dry-storage {
+  background: linear-gradient(
+    180deg,
+    rgba(252, 250, 246, 0.88) 0%,
+    rgba(255, 254, 251, 0.93) 100%
+  );
+}
+
+.cold-scanner-overlay.is-dry-storage .cold-scanner-droplets,
+.frost-shelf-strip.is-dry-storage .frost-shelf-droplets {
+  display: none;
+}
+
+.frost-shelf-strip.is-dry-storage .frost-shelf-veil {
+  background: linear-gradient(
+    180deg,
+    rgba(253, 251, 247, 0.72) 0%,
+    rgba(249, 245, 238, 0.82) 100%
+  );
+}
+
 .cold-scanner-content {
   position: relative;
   z-index: 2;

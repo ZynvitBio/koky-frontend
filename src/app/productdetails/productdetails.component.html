@@ -42,6 +42,7 @@
             <div *ngIf="product.conservation"
                  class="cold-scanner-overlay"
                  [class.open]="showConservation"
+                 [class.is-dry-storage]="isDryStorageProduct"
                  [attr.aria-hidden]="!showConservation">
               <div class="cold-scanner-droplets"></div>
               <div class="cold-scanner-content">
@@ -86,7 +87,9 @@
             </span>
           </button>
 
-          <div *ngIf="product.shelfLife" class="frost-shelf-strip">
+          <div *ngIf="product.shelfLife"
+               class="frost-shelf-strip"
+               [class.is-dry-storage]="isDryStorageProduct">
             <span class="frost-shelf-bg" [style.background-image]="'url(' + activeImage + ')'"></span>
             <span class="frost-shelf-droplets"></span>
             <span class="frost-shelf-veil"></span>

@@ -430,9 +430,30 @@ private inicializarSlickNativo() {
       .filter((p: string) => p.length > 0);
   }
 
+  get isDryStorageProduct(): boolean {
+    const raw = String(this.product?.shelfLife || '').toLowerCase();
+    const slug = String(this.product?.slug || '').toLowerCase();
+    return (
+      raw.includes('deshidratad') ||
+      raw.includes('fuera de la nevera') ||
+      raw.includes('no refrigerar') ||
+      raw.includes('lugar fresco y seco') ||
+      slug.includes('yuba') ||
+      slug.includes('nata-de-soya')
+    );
+  }
+
   get shelfCardInfo(): { eyebrow: string; duration: string; subtitle: string } {
     const raw = String(this.product?.shelfLife || '').trim();
     const lower = raw.toLowerCase();
+
+    if (this.isDryStorageProduct) {
+      return {
+        eyebrow: 'Duración en lugar seco',
+        duration: 'Varios meses',
+        subtitle: 'Producto deshidratado · Guardar fuera de la nevera'
+      };
+    }
 
     let duration = raw;
     const rangeMatch = raw.match(/(\d+)\s*(?:a|-|–)\s*(\d+)\s*d[ií]as/i);
@@ -446,10 +467,9 @@ private inicializarSlickNativo() {
     }
 
     let subtitle = 'Conservación refrigerada';
-    if (lower.includes('deshidratad')) {
-      subtitle = 'Producto deshidratado · Mantener seco';
-    } else if (lower.includes('hervid')) {
-      subtitle = 'Conservación refrigerada · Tip de hervido +4–5 días';
+    const slugLower = String(this.product?.slug || '').toLowerCase();
+    if (slugLower.includes('leche-de-soya') || lower.includes('pre-refrigerar') || lower.includes('hervid')) {
+      subtitle = 'Directo de cocina (sin pre-refrigerar) · Refrigerar al recibir';
     } else if (lower.includes('agua limpia')) {
       subtitle = 'Conservación en agua limpia · También congelable';
     } else if (lower.includes('no se recomienda congelar')) {
