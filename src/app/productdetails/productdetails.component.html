@@ -34,10 +34,6 @@
 
     <div class="big_img product-main-col">
         <div class="big_img_stage">
-            <span *ngIf="isSemiduro(product)" 
-                  class="promo-detail-badge">
-              🎉 +100g GRATIS · Ahora 600g
-            </span>
             <img [src]="activeImage" 
                  class="w-100 img-fluid d-block product-main-img" 
                  [alt]="product.name" />
@@ -106,7 +102,7 @@
 </div>
 
             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
-                <div class="producudetails_content">
+                <div class="producudetails_content" [class.has-delivery-choice]="isAvailableTodayLive">
                     <h3>{{ product.name }}</h3>
                     
                     <div class="customer_review mb-2">
@@ -125,22 +121,29 @@
                     
                     <p>{{ product.shortDescription }}</p>
 
-                    <!-- Selector de Lote / Entrega cuando availableToday es true -->
-                    <div class="delivery-batch-choice mb-3" *ngIf="isAvailableTodayLive">
-                      <div class="choice-card" [class.selected]="selectedDeliveryMode === 'today'" (click)="selectedDeliveryMode = 'today'">
-                        <input type="radio" name="deliveryChoice" [checked]="selectedDeliveryMode === 'today'" />
-                        <div class="choice-text">
-                          <strong>Producción fresca de hoy</strong>
-                          <span>Entrega hoy mismo</span>
-                        </div>
-                      </div>
-                      <div class="choice-card mt-2" [class.selected]="selectedDeliveryMode === 'tomorrow'" (click)="selectedDeliveryMode = 'tomorrow'">
-                        <input type="radio" name="deliveryChoice" [checked]="selectedDeliveryMode === 'tomorrow'" />
-                        <div class="choice-text">
-                          <strong>Lote recién elaborado para {{ estimatedDeliveryDay }}</strong>
-                          <span>Elaboración fresca programada</span>
-                        </div>
-                      </div>
+                    <!-- Selector compacto de entrega cuando availableToday es true -->
+                    <div class="delivery-batch-choice"
+                         *ngIf="isAvailableTodayLive"
+                         role="radiogroup"
+                         aria-label="Elegir fecha de entrega">
+                      <button type="button"
+                              role="radio"
+                              class="choice-pill"
+                              [class.selected]="selectedDeliveryMode === 'today'"
+                              [attr.aria-checked]="selectedDeliveryMode === 'today'"
+                              (click)="selectedDeliveryMode = 'today'">
+                        <span class="choice-dot" aria-hidden="true"></span>
+                        <span>Entrega hoy</span>
+                      </button>
+                      <button type="button"
+                              role="radio"
+                              class="choice-pill"
+                              [class.selected]="selectedDeliveryMode === 'tomorrow'"
+                              [attr.aria-checked]="selectedDeliveryMode === 'tomorrow'"
+                              (click)="selectedDeliveryMode = 'tomorrow'">
+                        <span class="choice-dot" aria-hidden="true"></span>
+                        <span>Para {{ estimatedDeliveryDay }}</span>
+                      </button>
                     </div>
 
                     <div class="add_to_cart d-flex" *ngIf="product.stock > 0">

@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewChecked, Renderer2, Inject, ElementRef, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, AfterViewChecked, Renderer2, Inject, ElementRef, PLATFORM_ID, isDevMode } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { ActivatedRoute, RouterModule, Router } from '@angular/router'; 
 import { ProductService } from '../services/product/product.service'; 
@@ -17,7 +17,8 @@ declare var $: any;
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './productdetails.component.html',
-  styleUrl: './productdetails.component.css'
+  styleUrl: './productdetails.component.css',
+  host: { ngSkipHydration: 'true' }
 })
 export class ProductdetailsComponent implements OnInit, AfterViewChecked {
   product: any = null; 
@@ -464,7 +465,13 @@ private inicializarSlickNativo() {
     };
   }
 
+  get isPreviewTodayLocal(): boolean {
+    if (!isDevMode()) return false;
+    return this.route.snapshot.queryParamMap.get('previewToday') === '1';
+  }
+
   get isAvailableTodayLive(): boolean {
+    if (this.isPreviewTodayLocal) return true;
     return isPlatformBrowser(this.platformId) && 
            this.product?.availableToday === true && 
            (Number(this.product?.immediateDeliveryStock) > 0);
@@ -481,7 +488,10 @@ private inicializarSlickNativo() {
       ? product.image 
       : (product.image?.url || 'assets/img/no-image.png');
 
-    const isAvailableToday = this.isAvailableTodayLive && this.selectedDeliveryMode === 'today';
+    const isAvailableToday =
+      this.product?.availableToday === true &&
+      Number(this.product?.immediateDeliveryStock) > 0 &&
+      this.selectedDeliveryMode === 'today';
 
     const itemToCart: CartItem = {
       id: product.id,

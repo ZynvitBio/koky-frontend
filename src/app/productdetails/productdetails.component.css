@@ -1,57 +1,73 @@
+/* Selector compacto en una sola fila (Entrega hoy vs Para mañana) */
 .delivery-batch-choice {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  padding: 4px;
+  margin: 6px 0 0;
+  background-color: #f3f7f8;
+  border: 1.5px solid #d4e1e4;
+  border-radius: 10px;
 }
 
-.choice-card {
-  display: flex;
+.choice-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background-color: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 10px 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.choice-card:hover {
-  border-color: #bbf7d0;
-  background-color: #f4f8f4;
-}
-
-.choice-card.selected {
-  border-color: #1d8007;
-  background-color: #f0fdf4;
-}
-
-.choice-card input[type="radio"] {
-  accent-color: #1d8007;
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-  margin: 0;
-}
-
-.choice-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.choice-text strong {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 14.5px;
-  color: #03262c;
-  letter-spacing: 0.3px;
-  line-height: 1.2;
-}
-
-.choice-text span {
+  justify-content: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 13px;
+  background-color: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 7px;
+  color: #3b585f;
   font-family: 'Roboto', sans-serif;
-  font-size: 11.5px;
-  color: #64748b;
-  line-height: 1.2;
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.choice-pill:hover:not(.selected) {
+  background-color: rgba(3, 38, 44, 0.05);
+  color: #03262c;
+}
+
+.choice-pill.selected {
+  background-color: #ffffff;
+  border-color: #5cb917;
+  color: #03262c;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(3, 38, 44, 0.09);
+}
+
+.choice-pill:focus {
+  outline: none;
+}
+
+.choice-pill:focus-visible {
+  outline: 2px solid #5cb917;
+  outline-offset: 1px;
+}
+
+.choice-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.8px solid #94a3b8;
+  background-color: transparent;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.choice-pill.selected .choice-dot {
+  border-color: #5cb917;
+  background-color: #5cb917;
+  box-shadow: 0 0 0 2.5px rgba(92, 185, 23, 0.22);
 }
 
 /* Alineación simétrica exacta entre la tarjeta fría (izq) y los 6 sellos (der) en desktop */
@@ -98,6 +114,16 @@
 
   .product-top-row .add_to_cart {
     margin: 20px 0 18px !important;
+  }
+
+  .product-top-row .producudetails_content.has-delivery-choice p {
+    margin-top: 6px;
+    margin-bottom: 6px;
+    line-height: 1.6;
+  }
+
+  .product-top-row .producudetails_content.has-delivery-choice .add_to_cart {
+    margin: 12px 0 12px !important;
   }
 }
 
@@ -491,35 +517,125 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE COMPLETO (Laptop mediana, Tablet, Celular grande y pequeño)
+   RESPONSIVE COMPLETO (Laptop mediana, Tablet, Celular grande, estándar y 320px)
    ========================================================================== */
 
 /* Laptop mediana / Tablet horizontal (992px - 1199px) */
 @media (max-width: 1199.98px) and (min-width: 992px) {
+  .product-thumbs-col {
+    flex: 0 0 92px;
+    width: 92px;
+    margin-right: 16px !important;
+  }
+
+  .product-main-col {
+    margin-left: 0 !important;
+  }
+
+  .conservar-icon-btn {
+    flex: 0 0 92px;
+    width: 92px;
+    margin-right: 16px;
+  }
+
+  .conservar-btn-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .conservar-btn-bar {
+    font-size: 8.4px;
+    letter-spacing: 0.22px;
+  }
+
+  .frost-shelf-content {
+    padding: 10px 10px;
+    gap: 4px;
+  }
+
+  .frost-shelf-headline {
+    gap: 5px;
+  }
+
+  .frost-shelf-eyebrow {
+    font-size: 16.5px;
+  }
+
+  .frost-shelf-duration {
+    font-size: 22px;
+  }
+
+  .frost-shelf-subtitle {
+    font-size: 12px;
+  }
+
+  .product-top-row .add_to_cart {
+    margin: 16px 0 14px !important;
+    gap: 14px;
+    align-items: center;
+  }
+
+  .add_to_cart .btn.ml-5 {
+    margin-left: 0 !important;
+  }
+
   .koky-seals-grid {
-    grid-template-columns: repeat(3, minmax(0, 120px));
+    grid-template-columns: repeat(3, minmax(0, 126px));
     justify-content: space-between;
     column-gap: 10px;
+    row-gap: 10px;
   }
 }
 
 /* Tablet vertical (768px - 991px) */
 @media (max-width: 991.98px) {
+  .product_details {
+    padding: 56px 0 64px;
+  }
+
+  .left-bottom-row {
+    margin-top: 12px;
+    min-height: 102px;
+  }
+
+  .conservar-icon-btn {
+    height: 102px;
+  }
+
+  .frost-shelf-strip {
+    min-height: 102px;
+    height: 102px;
+  }
+
   .product_details .producudetails_content {
     margin-top: 28px;
   }
 
+  .add_to_cart {
+    margin: 24px 0 22px !important;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .add_to_cart .btn.ml-5 {
+    margin-left: 0 !important;
+  }
+
   .koky-seals-grid {
-    grid-template-columns: repeat(3, minmax(0, 140px));
-    justify-content: space-evenly;
+    grid-template-columns: repeat(3, minmax(0, 148px));
+    justify-content: space-between;
     row-gap: 14px;
-    column-gap: 12px;
-    margin-top: 26px;
+    column-gap: 14px;
+    margin-top: 24px;
   }
 }
 
 /* Celulares (hasta 767px) */
 @media (max-width: 767.98px) {
+  .product_details {
+    padding: 36px 0 48px;
+  }
+
   .product_img {
     flex-direction: column-reverse !important;
   }
@@ -565,13 +681,18 @@
   .left-bottom-row {
     gap: 10px;
     margin-top: 12px;
+    min-height: 0;
   }
 
   .conservar-icon-btn {
-    flex: 0 0 90px;
-    width: 90px;
+    flex: 0 0 92px;
+    width: 92px;
+    height: auto;
+    min-height: 92px;
     margin-right: 0;
     padding: 0;
+    border-width: 2.2px;
+    border-radius: 10px;
   }
 
   .conservar-btn-top {
@@ -579,15 +700,21 @@
   }
 
   .conservar-btn-icon {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
   }
 
   .conservar-btn-bar {
-    min-height: 28px;
-    padding: 3px 3px 4px;
+    min-height: 29px;
+    padding: 4px 3px;
     font-size: 8.3px;
     letter-spacing: 0.2px;
+  }
+
+  .frost-shelf-strip {
+    height: auto;
+    min-height: 92px;
+    border-radius: 10px;
   }
 
   .frost-shelf-content {
@@ -595,8 +722,12 @@
     gap: 4px;
   }
 
+  .frost-shelf-headline {
+    gap: 5px;
+  }
+
   .frost-shelf-eyebrow {
-    font-size: 15px;
+    font-size: 15.5px;
   }
 
   .frost-shelf-duration {
@@ -604,20 +735,42 @@
   }
 
   .frost-shelf-subtitle {
-    font-size: 11.5px;
+    font-size: 11.8px;
+    line-height: 1.25;
   }
 
   .product_details .producudetails_content {
     margin-top: 24px;
   }
 
+  .delivery-batch-choice {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .choice-pill {
+    padding: 5px 10px;
+    font-size: 12.4px;
+    gap: 6px;
+  }
+
   .add_to_cart {
+    margin: 22px 0 20px !important;
     align-items: center;
     gap: 14px;
   }
 
   .add_to_cart .btn.ml-5 {
     margin-left: 0 !important;
+  }
+
+  .koky-seals-grid {
+    grid-template-columns: repeat(3, minmax(0, 140px));
+    justify-content: space-between;
+    row-gap: 12px;
+    column-gap: 10px;
+    margin-top: 22px;
   }
 
   .nav_custom {
@@ -631,17 +784,18 @@
   }
 }
 
-/* Smartphones estándar y pequeños (hasta 575px — 320px a 575px) */
+/* Smartphones estándar (hasta 575px) */
 @media (max-width: 575.98px) {
   .koky-seals-grid {
-    grid-template-columns: repeat(2, minmax(0, 145px));
+    grid-template-columns: repeat(2, minmax(0, 152px));
     justify-content: space-evenly;
-    row-gap: 10px;
-    column-gap: 10px;
+    row-gap: 12px;
+    column-gap: 12px;
     margin-top: 22px;
   }
 }
 
+/* Smartphones compactos (hasta 400px: 360px - 400px) */
 @media (max-width: 400px) {
   .big_img_stage,
   .product-main-img {
@@ -652,8 +806,136 @@
     height: 70px !important;
   }
 
+  .left-bottom-row {
+    gap: 8px;
+  }
+
+  .conservar-icon-btn {
+    flex: 0 0 84px;
+    width: 84px;
+    min-height: 86px;
+    border-width: 2px;
+    border-radius: 9px;
+  }
+
+  .conservar-btn-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .conservar-btn-bar {
+    min-height: 27px;
+    padding: 3px 2px;
+    font-size: 7.8px;
+    letter-spacing: 0.15px;
+  }
+
+  .frost-shelf-strip {
+    min-height: 86px;
+    border-radius: 9px;
+  }
+
+  .frost-shelf-content {
+    padding: 8px 8px;
+    gap: 3px;
+  }
+
+  .frost-shelf-eyebrow {
+    font-size: 14px;
+  }
+
+  .frost-shelf-duration {
+    font-size: 18px;
+  }
+
+  .frost-shelf-subtitle {
+    font-size: 10.8px;
+  }
+
+  .cold-scanner-content {
+    padding: 12px 12px 10px;
+  }
+
+  .cold-scanner-title {
+    font-size: 15.5px;
+  }
+
+  .cold-scanner-body p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .delivery-batch-choice {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .choice-pill {
+    padding: 5px 9px;
+    font-size: 12px;
+    gap: 6px;
+  }
+
   .koky-seals-grid {
-    grid-template-columns: repeat(2, minmax(0, 132px));
+    grid-template-columns: repeat(2, minmax(0, 136px));
     column-gap: 8px;
+    row-gap: 10px;
+  }
+}
+
+/* Smartphones muy pequeños (hasta 350px: iPhone SE / 320px) */
+@media (max-width: 350px) {
+  .choice-pill {
+    padding: 5px 7px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .choice-dot {
+    width: 8px;
+    height: 8px;
+  }
+  .conservar-icon-btn {
+    flex: 0 0 80px;
+    width: 80px;
+    min-height: 84px;
+  }
+
+  .conservar-btn-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .conservar-btn-bar {
+    font-size: 7.4px;
+    letter-spacing: 0.1px;
+  }
+
+  .frost-shelf-strip {
+    min-height: 84px;
+  }
+
+  .frost-shelf-eyebrow {
+    font-size: 13px;
+  }
+
+  .frost-shelf-duration {
+    font-size: 17px;
+  }
+
+  .frost-shelf-subtitle {
+    font-size: 10.2px;
+  }
+
+  .add_to_cart {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .koky-seals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 8px;
   }
 }
