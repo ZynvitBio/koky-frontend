@@ -1,7 +1,33 @@
-	<!-- ANNOUNCEMENT FLOATING CAPSULE REMOVED FOR POPUP -->
+	<!-- BARRA SUPERIOR DE VACACIONES (ACTIVA HASTA EL 6 DE ENERO) -->
+	@if (showVacationBar) {
+		<div class="vacation-top-bar" role="region" aria-label="Aviso de vacaciones Koky Food">
+			<div class="vacation-top-bar-inner">
+				<span class="vacation-top-bar-text">
+					<strong>Felices Fiestas ·</strong>
+					Estaremos de vacaciones del <span class="vacation-dates-highlight">31 de dic. al 6 de enero</span>
+					<span class="vacation-return-note">&nbsp;(retomamos entregas el 7 de enero)</span>
+				</span>
+				<button type="button" class="vacation-top-bar-btn" (click)="openVacationModal($event)">
+					Ver aviso
+				</button>
+			</div>
+		</div>
+	}
+
+	<!-- MODAL DEL PÓSTER DE VACACIONES (SOLO AL HACER CLIC EN "VER AVISO") -->
+	@if (isBrowser && vacationModalOpen) {
+		<div class="vacation-modal-overlay" (click)="closeVacationModal($event)" role="dialog" aria-modal="true" aria-label="Anuncio de vacaciones Koky Food">
+			<div class="vacation-modal-dialog" (click)="$event.stopPropagation()">
+				<button type="button" class="vacation-modal-close" (click)="closeVacationModal($event)" aria-label="Cerrar anuncio">✕</button>
+				<img src="assets/img/anuncio-vacaciones-koky.webp"
+				     alt="Felices Fiestas Koky Food — Estaremos de vacaciones del 31 de diciembre al 6 de enero"
+				     class="vacation-modal-poster" />
+			</div>
+		</div>
+	}
 
 	<!-- HEADER PART START -->
-	<header id="full_nav">
+	<header id="full_nav" [class.has-vacation-bar]="showVacationBar">
 		<div class="header">
 			<div class="header-full-container">
 				<nav class="navbar navbar-expand-lg navbar-light">

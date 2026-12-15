@@ -22,6 +22,7 @@ import { NgZone } from '@angular/core';
 import { filter, take } from 'rxjs'
 import { ComingSoonService } from '../services/coming-soon/coming-soon.service';
 import { FoodScannerComponent } from '../food-scanner/food-scanner.component';
+import { VacationBannerComponent } from '../shared/vacation-banner/vacation-banner.component';
 import { getDynamicAnnouncementText } from '../utils/delivery-helper';
 import { FaqService } from '../services/faq/faq.service';
 
@@ -47,7 +48,8 @@ import { FaqService } from '../services/faq/faq.service';
     FormsModule,
     RouterLink,
     RouterModule,
-    FoodScannerComponent
+    FoodScannerComponent,
+    VacationBannerComponent
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './home.component.html',
