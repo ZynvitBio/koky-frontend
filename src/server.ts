@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import bootstrap from './main.server';
 
 import { readFileSync, existsSync } from 'node:fs';
+import { registerRecipeRoutes } from './recipes-ssr';
 
 const serverDistFolder = dirname(fileURLToPath(import.meta.url));
 const browserDistFolder = resolve(serverDistFolder, '../browser');
@@ -202,30 +203,8 @@ app.get('/llms.txt', (req, res) => {
   return;
 });
 
-// Ruta dedicada para servir el portal interactivo de recetas
-app.get(['/recetas', '/recetas/', '/recetas.html'], (req, res) => {
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  const possiblePaths = [
-    join(browserDistFolder, 'recetas.html'),
-    join(browserDistFolder, 'recetas/index.html'),
-    join(process.cwd(), 'dist/koky/browser/recetas.html'),
-    join(process.cwd(), 'dist/koky/browser/recetas/index.html'),
-    join(process.cwd(), 'src/recetas.html'),
-    join(process.cwd(), 'src/recetas/index.html'),
-    join(process.cwd(), 'public/recetas.html'),
-    join(process.cwd(), 'public/recetas/index.html')
-  ];
-  for (const path of possiblePaths) {
-    if (existsSync(path)) {
-      try {
-        res.status(200).send(readFileSync(path, 'utf-8'));
-        return;
-      } catch (e) {}
-    }
-  }
-  res.status(404).send('Recetario no encontrado');
-  return;
-});
+// Rutas SSR + Hidratación para el portal /recetas y las 200 páginas individuales /recetas/:slug
+registerRecipeRoutes(app, browserDistFolder);
 
 /**
  * Serve static files from /browser

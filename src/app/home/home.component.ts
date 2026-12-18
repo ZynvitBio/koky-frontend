@@ -84,6 +84,42 @@ export class HomeComponent implements OnInit, AfterViewInit {
     aboutBackgroundImage: string = ''; // Para la sección de Nosotros (About)
     leftRecipes: Recipe[] = []; 
     rightRecipes: Recipe[] = [];
+    featuredLeftRecipes = [
+      {
+        slug: 'milanesas-crujientes-de-tofu-apanadas-al-estilo-japones-katsu-de-tofu',
+        titulo: 'Milanesas Crujientes de Tofu Apanadas al Estilo Japonés (Katsu de Tofu)',
+        mainImage: 'https://res.cloudinary.com/jonathan-barrios/video/upload/v1795908420/101_milanesas_crujientes_de_tofu_apanadas_al_esti_720p_d16c8bc5.jpg',
+        time: '20 min',
+        diet: 'Vegano',
+        product: 'Tofu Firme Koky'
+      }
+    ];
+    featuredRightRecipes = [
+      {
+        slug: 'lasana-rustica-de-tofu-firme-y-espinaca-gratinada',
+        titulo: 'Lasaña Rústica de Tofu Firme y Espinaca Gratinada',
+        mainImage: 'https://res.cloudinary.com/jonathan-barrios/video/upload/v1795908426/104_lasana_rustica_de_tofu_firme_y_espinaca_grati_720p_720p.jpg',
+        time: '35 min',
+        diet: 'Vegano',
+        product: 'Tofu Firme Koky'
+      },
+      {
+        slug: 'tofu-glaseado-estilo-yakitori-a-la-plancha',
+        titulo: 'Tofu Glaseado estilo Yakitori a la Plancha',
+        mainImage: 'https://res.cloudinary.com/jonathan-barrios/video/upload/v1795908422/102_tofu_glaseado_estilo_yakitori_a_la_plancha_720p_3764d5aa.jpg',
+        time: '15 min',
+        diet: 'Vegano',
+        product: 'Tofu Firme Koky'
+      },
+      {
+        slug: 'brochetas-de-tofu-ahumado-con-glaseado-de-miso-dulce-dengaku',
+        titulo: 'Brochetas de Tofu Ahumado con Glaseado de Miso Dulce (Dengaku)',
+        mainImage: 'https://res.cloudinary.com/jonathan-barrios/video/upload/v1795908427/105_brochetas_de_tofu_ahumado_con_glaseado_de_mis_720p_6fc60b52.jpg',
+        time: '15 min',
+        diet: 'Vegano',
+        product: 'Tofu Ahumado Koky'
+      }
+    ];
     isBrowser = false;
     testimonialImageItems: any[] = [];
     testimonialTextItems: any[] = [];

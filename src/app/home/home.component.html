@@ -637,62 +637,55 @@
     </div>
 
     <div class="row mt-5">
-      <!-- Columna izquierda -->
+      <!-- Columna izquierda (Receta Destacada SSR del Recetario Oficial) -->
       <div class="col-md-6">
-        <div *ngFor="let recipe of leftRecipes" class="latest-news-grid">
+        <div *ngFor="let recipe of featuredLeftRecipes" class="latest-news-grid">
           <div class="news-img">
-            <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" />
+            <a [href]="'/recetas/' + recipe.slug">
+              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" loading="lazy" />
+            </a>
           </div>
           <div class="news-content">
             <div class="date-react">
-              <span class="date">{{
-                recipe.createdAt | date: "dd MMM, yyyy"
-              }}</span>
-              <span class="react"
-                ><i class="icofont-ui-love"></i> {{ recipe.likes }}</span
-              >
-              <span class="react"
-                ><i class="icofont-speech-comments"></i>
-                {{ recipe.comments }}</span
-              >
+              <span class="date" style="color: #1D8007; font-weight: 700;">NUEVA · {{ recipe.time }}</span>
+              <span class="react">{{ recipe.diet }}</span>
+              <span class="react">{{ recipe.product }}</span>
             </div>
             <div class="news-title">
-              <a [routerLink]="['/blog', recipe.slug]"
-                ><h4>{{ recipe.titulo }}</h4></a
-              >
+              <a [href]="'/recetas/' + recipe.slug"><h4>{{ recipe.titulo }}</h4></a>
             </div>
           </div>
         </div>
       </div>
-      <!-- Columna derecha -->
+      <!-- Columna derecha (3 Recetas Destacadas SSR del Recetario Oficial) -->
       <div class="col-md-6">
         <div
-          *ngFor="let recipe of rightRecipes"
+          *ngFor="let recipe of featuredRightRecipes"
           class="latest-news-list d-flex"
         >
           <div class="news-img">
-            <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" />
+            <a [href]="'/recetas/' + recipe.slug">
+              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" loading="lazy" />
+            </a>
           </div>
           <div class="news-content">
             <div class="date-react">
-              <span class="date">{{
-                recipe.createdAt | date: "dd MMM, yyyy"
-              }}</span>
-              <span class="react"
-                ><i class="icofont-ui-love"></i> {{ recipe.likes }}</span
-              >
-              <span class="react"
-                ><i class="icofont-speech-comments"></i>
-                {{ recipe.comments }}</span
-              >
+              <span class="date" style="color: #1D8007; font-weight: 700;">NUEVA · {{ recipe.time }}</span>
+              <span class="react">{{ recipe.diet }}</span>
             </div>
             <div class="news-title">
-              <a [routerLink]="['/blog', recipe.slug]"
-                ><h4>{{ recipe.titulo }}</h4></a
-              >
+              <a [href]="'/recetas/' + recipe.slug"><h4>{{ recipe.titulo }}</h4></a>
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <div class="row mt-4">
+      <div class="col-12 text-center">
+        <a href="/recetas" class="btn" style="background-color: #1D8007; color: #ffffff; font-weight: 700; padding: 14px 32px; border-radius: 50px; font-size: 15px; box-shadow: 0 6px 20px rgba(29, 128, 7, 0.25); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+          Ver las 200 Recetas en Video <i class="icofont-arrow-right"></i>
+        </a>
       </div>
     </div>
   </div>
