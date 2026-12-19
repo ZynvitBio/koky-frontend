@@ -637,15 +637,15 @@
     </div>
 
     <div class="row mt-5">
-      <!-- Columna izquierda (Receta Destacada SSR del Recetario Oficial) -->
+      <!-- Columna izquierda (2 Recetas Destacadas SSR — position: left) -->
       <div class="col-md-6">
-        <div *ngFor="let recipe of featuredLeftRecipes" class="latest-news-grid">
-          <div class="news-img">
-            <a [href]="'/recetas/' + recipe.slug">
-              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" loading="lazy" />
+        <div *ngFor="let recipe of featuredLeftRecipes" class="latest-news-grid" style="margin-bottom: 30px;">
+          <div class="news-img" style="aspect-ratio: 16 / 9; overflow: hidden;">
+            <a [href]="'/recetas/' + recipe.slug" style="display: block; width: 100%; height: 100%;">
+              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
             </a>
           </div>
-          <div class="news-content">
+          <div class="news-content" style="min-height: 155px;">
             <div class="date-react">
               <span class="date" style="color: #1D8007; font-weight: 700;">NUEVA · {{ recipe.time }}</span>
               <span class="react">{{ recipe.diet }}</span>
@@ -657,21 +657,19 @@
           </div>
         </div>
       </div>
-      <!-- Columna derecha (3 Recetas Destacadas SSR del Recetario Oficial) -->
+      <!-- Columna derecha (2 Recetas Destacadas SSR — position: right) -->
       <div class="col-md-6">
-        <div
-          *ngFor="let recipe of featuredRightRecipes"
-          class="latest-news-list d-flex"
-        >
-          <div class="news-img">
-            <a [href]="'/recetas/' + recipe.slug">
-              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" loading="lazy" />
+        <div *ngFor="let recipe of featuredRightRecipes" class="latest-news-grid" style="margin-bottom: 30px;">
+          <div class="news-img" style="aspect-ratio: 16 / 9; overflow: hidden;">
+            <a [href]="'/recetas/' + recipe.slug" style="display: block; width: 100%; height: 100%;">
+              <img [src]="recipe.mainImage" [alt]="recipe.titulo" class="w-100" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" />
             </a>
           </div>
-          <div class="news-content">
+          <div class="news-content" style="min-height: 155px;">
             <div class="date-react">
               <span class="date" style="color: #1D8007; font-weight: 700;">NUEVA · {{ recipe.time }}</span>
               <span class="react">{{ recipe.diet }}</span>
+              <span class="react">{{ recipe.product }}</span>
             </div>
             <div class="news-title">
               <a [href]="'/recetas/' + recipe.slug"><h4>{{ recipe.titulo }}</h4></a>
