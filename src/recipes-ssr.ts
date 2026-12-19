@@ -677,7 +677,7 @@ function renderHubHtml(store: RecipeStore, noindex: boolean): string {
     <div class="w-full max-w-full overflow-x-auto no-scrollbar py-1.5 mb-8">
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs font-poppins font-bold w-max sm:w-auto sm:flex-wrap">
         <button type="button" onclick="setCategory('all')" id="tab-all" class="category-tab shrink-0 whitespace-nowrap bg-koky-green text-white px-4 py-2 rounded-xl transition-all shadow-sm">Todos los Tomos (${totalCount})</button>
-        <button type="button" onclick="setCategory('nuevas')" id="tab-nuevas" class="category-tab shrink-0 whitespace-nowrap bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-all font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:currentColor;"></span>Nuevas (${newCount})</button>
+        <button type="button" onclick="setCategory('nuevas')" id="tab-nuevas" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Nuevas (${newCount})</button>
         <button type="button" onclick="setCategory('tomo1')" id="tab-tomo1" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Salsas &amp; Ensaladas (${catCounts['tomo1']})</button>
         <button type="button" onclick="setCategory('tomo2')" id="tab-tomo2" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Sopas &amp; Caldos (${catCounts['tomo2']})</button>
         <button type="button" onclick="setCategory('tomo3')" id="tab-tomo3" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Platos Principales (${catCounts['tomo3']})</button>
@@ -855,15 +855,11 @@ function renderHubHtml(store: RecipeStore, noindex: boolean): string {
         currentCategory = cat;
         document.querySelectorAll('.category-tab').forEach(function(btn) {
           btn.classList.remove('bg-koky-green', 'text-white', 'shadow-sm');
-          if (btn.id === 'tab-nuevas') {
-            btn.classList.add('bg-emerald-50', 'text-emerald-800');
-          } else {
-            btn.classList.add('bg-slate-100', 'text-slate-600');
-          }
+          btn.classList.add('bg-slate-100', 'text-slate-600');
         });
         var active = document.getElementById('tab-' + cat);
         if (active) {
-          active.classList.remove('bg-slate-100', 'text-slate-600', 'bg-emerald-50', 'text-emerald-800');
+          active.classList.remove('bg-slate-100', 'text-slate-600');
           active.classList.add('bg-koky-green', 'text-white', 'shadow-sm');
         }
         filterRecipes();
