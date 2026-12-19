@@ -252,6 +252,25 @@ const CUSTOM_CSS = `
     border: 1px solid #cbd5e1; transition: all 0.2s ease;
   }
   .rp-btn-outline:hover { border-color: #1D8007; color: #1D8007; background: #ecfdf5; }
+  .rp-nav-links { gap: 2.5rem; }
+  .space-x-8 > :not([hidden]) ~ :not([hidden]) { margin-left: 2rem; }
+  .space-x-10 > :not([hidden]) ~ :not([hidden]) { margin-left: 2.5rem; }
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
+  .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+  .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+  .space-y-2\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+  .gap-1\\.5 { gap: 0.375rem; }
+  .gap-2\\.5 { gap: 0.625rem; }
+  .gap-3\\.5 { gap: 0.875rem; }
+  .mb-5 { margin-bottom: 1.25rem; }
+  .mt-16 { margin-top: 4rem; }
+  .pt-10 { padding-top: 2.5rem; }
+  .py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+  .p-7 { padding: 1.75rem; }
+  .bg-slate-900 { background-color: #0F172A; }
+  .bg-amber-100 { background-color: #FEF3C7; }
+  .text-amber-900 { color: #78350F; }
+  .border-amber-300 { border-color: #FCD34D; }
 `;
 
 function renderNavbar(active: 'hub' | 'detail'): string {
@@ -261,10 +280,10 @@ function renderNavbar(active: 'hub' | 'detail'): string {
       <a href="${SITE_ORIGIN}/" class="flex items-center gap-2 z-10" title="Koky Food — Tienda de Tofu Fresco en Bogotá">
         <img src="${LOGO_URL}" alt="Koky Food Logo" class="h-10 sm:h-11 w-auto object-contain">
       </a>
-      <div class="hidden lg:flex items-center space-x-8 font-poppins text-sm font-semibold text-slate-700 absolute left-1/2 -translate-x-1/2">
-        <a href="${SITE_ORIGIN}/" class="hover:text-koky-green transition-colors">Tienda y Precios</a>
-        <a href="/recetas" class="${active === 'hub' ? 'text-koky-green font-bold' : 'hover:text-koky-green'} transition-colors">200 Recetas</a>
-        <a href="/recetas#categorias" class="hover:text-koky-green transition-colors">Variedades de Tofu</a>
+      <div class="hidden lg:flex items-center rp-nav-links font-poppins text-sm font-semibold text-slate-700 absolute left-1/2 -translate-x-1/2" style="gap: 2.5rem;">
+        <a href="${SITE_ORIGIN}/" class="hover:text-koky-green transition-colors whitespace-nowrap">Tienda y Precios</a>
+        <a href="/recetas" class="${active === 'hub' ? 'text-koky-green font-bold' : 'hover:text-koky-green'} transition-colors whitespace-nowrap">200 Recetas</a>
+        <a href="/recetas#categorias" class="hover:text-koky-green transition-colors whitespace-nowrap">Variedades de Tofu</a>
       </div>
       <div class="hidden lg:flex items-center gap-3 z-10">
         <a href="${SITE_ORIGIN}/" class="bg-koky-green hover:bg-[#156d05] text-white font-poppins font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm flex items-center gap-1.5">
@@ -658,7 +677,7 @@ function renderHubHtml(store: RecipeStore, noindex: boolean): string {
     <div class="w-full max-w-full overflow-x-auto no-scrollbar py-1.5 mb-8">
       <div class="flex items-center gap-2 sm:gap-2.5 text-xs font-poppins font-bold w-max sm:w-auto sm:flex-wrap">
         <button type="button" onclick="setCategory('all')" id="tab-all" class="category-tab shrink-0 whitespace-nowrap bg-koky-green text-white px-4 py-2 rounded-xl transition-all shadow-sm">Todos los Tomos (${totalCount})</button>
-        <button type="button" onclick="setCategory('nuevas')" id="tab-nuevas" class="category-tab shrink-0 whitespace-nowrap bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-all font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-koky-green"></span>Nuevas (${newCount})</button>
+        <button type="button" onclick="setCategory('nuevas')" id="tab-nuevas" class="category-tab shrink-0 whitespace-nowrap bg-emerald-50 text-emerald-800 border border-emerald-300 hover:bg-emerald-100 px-4 py-2 rounded-xl transition-all font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:currentColor;"></span>Nuevas (${newCount})</button>
         <button type="button" onclick="setCategory('tomo1')" id="tab-tomo1" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Salsas &amp; Ensaladas (${catCounts['tomo1']})</button>
         <button type="button" onclick="setCategory('tomo2')" id="tab-tomo2" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Sopas &amp; Caldos (${catCounts['tomo2']})</button>
         <button type="button" onclick="setCategory('tomo3')" id="tab-tomo3" class="category-tab shrink-0 whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl transition-all">Platos Principales (${catCounts['tomo3']})</button>
