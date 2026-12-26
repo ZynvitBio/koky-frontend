@@ -273,7 +273,7 @@ const CUSTOM_CSS = `
   .border-amber-300 { border-color: #FCD34D; }
 `;
 
-function renderNavbar(active: 'hub' | 'detail'): string {
+function renderNavbar(active: 'hub' | 'detail', totalCount: number): string {
   return `
   <nav class="bg-white border-b border-slate-100 sticky top-0 z-50 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
@@ -282,7 +282,7 @@ function renderNavbar(active: 'hub' | 'detail'): string {
       </a>
       <div class="hidden lg:flex items-center rp-nav-links font-poppins text-sm font-semibold text-slate-700 absolute left-1/2 -translate-x-1/2" style="gap: 2.5rem;">
         <a href="${SITE_ORIGIN}/" class="hover:text-koky-green transition-colors whitespace-nowrap">Tienda y Precios</a>
-        <a href="/recetas" class="${active === 'hub' ? 'text-koky-green font-bold' : 'hover:text-koky-green'} transition-colors whitespace-nowrap">200 Recetas</a>
+        <a href="/recetas" class="${active === 'hub' ? 'text-koky-green font-bold' : 'hover:text-koky-green'} transition-colors whitespace-nowrap">${totalCount} Recetas</a>
         <a href="/recetas#categorias" class="hover:text-koky-green transition-colors whitespace-nowrap">Variedades de Tofu</a>
       </div>
       <div class="hidden lg:flex items-center gap-3 z-10">
@@ -311,7 +311,7 @@ function renderNavbar(active: 'hub' | 'detail'): string {
           ${SVG.store}<span>Tienda y Precios de Tofu</span>
         </a>
         <a href="/recetas" onclick="toggleMobileMenu(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-800 hover:bg-emerald-50 hover:text-koky-green font-semibold text-sm transition-colors">
-          ${SVG.book}<span>200 Recetas con Tofu</span>
+          ${SVG.book}<span>${totalCount} Recetas con Tofu</span>
         </a>
         <a href="/recetas#categorias" onclick="toggleMobileMenu(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-800 hover:bg-emerald-50 hover:text-koky-green font-semibold text-sm transition-colors">
           ${SVG.layers}<span>Nuestras 7 Variedades</span>
@@ -327,7 +327,7 @@ function renderNavbar(active: 'hub' | 'detail'): string {
   </div>`;
 }
 
-function renderFooter(): string {
+function renderFooter(totalCount: number): string {
   return `
   <footer class="bg-white border-t border-slate-100 pt-14 pb-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 pb-10">
@@ -336,7 +336,7 @@ function renderFooter(): string {
           <img src="${LOGO_URL}" alt="Koky Food Logo" class="h-10 w-auto mb-4">
         </a>
         <p class="text-xs text-slate-500 leading-relaxed font-inter">
-          Taller artesanal de Tofu fresco hecho contra pedido en Bogotá. 200 recetas en video y preparaciones sencillas para cocinar delicioso y saludable todos los días.
+          Taller artesanal de Tofu fresco hecho contra pedido en Bogotá. ${totalCount} recetas en video y preparaciones sencillas para cocinar delicioso y saludable todos los días.
         </p>
       </div>
       <div>
@@ -577,7 +577,7 @@ function renderHubHtml(store: RecipeStore, noindex: boolean): string {
 </head>
 <body class="antialiased selection:bg-koky-green selection:text-white pb-16 md:pb-0 overflow-x-hidden">
   ${GTM_BODY}
-  ${renderNavbar('hub')}
+  ${renderNavbar('hub', totalCount)}
 
   <header id="inicio" class="relative overflow-hidden pt-8 sm:pt-12 pb-44 sm:pb-60 md:pb-72 lg:pb-88 border-b border-slate-200" style="background-color:#f0f1f1;background-image:url('${HERO_BG_URL}');background-size:cover;background-position:center bottom;background-repeat:no-repeat;">
     <div class="max-w-3xl mx-auto px-4 text-center relative z-10">
@@ -722,7 +722,7 @@ function renderHubHtml(store: RecipeStore, noindex: boolean): string {
     </div>
   </section>
 
-  ${renderFooter()}
+  ${renderFooter(totalCount)}
 
   <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 px-4 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between w-full max-w-md mx-auto">
     <a href="${SITE_ORIGIN}/" class="flex flex-col items-center gap-1 text-slate-500 hover:text-koky-green transition-colors">
@@ -1021,7 +1021,8 @@ function renderRecipeDetailHtml(store: RecipeStore, recipe: RecipeItem): string 
   const dietSchema = recipe.diet.toLowerCase() === 'vegano'
     ? 'https://schema.org/VeganDiet'
     : 'https://schema.org/VegetarianDiet';
-  const uploadDate = recipe.isNew ? '2026-11-28' : '2026-09-10';
+  const totalCount = store.recipes.length;
+  const uploadDate = recipe.id >= 201 ? '2026-12-26' : (recipe.id >= 101 ? '2026-11-28' : '2026-09-10');
   const seoTitle = `${recipe.title} (${recipe.time}) | Receta con Tofu Koky`;
   const seoDesc = `Aprende a preparar ${recipe.title} en ${recipe.time}. Receta ${recipe.diet.toLowerCase()} paso a paso en video con ${recipe.cleanProduct}. Ingredientes e instrucciones fáciles.`;
 
@@ -1166,21 +1167,21 @@ function renderRecipeDetailHtml(store: RecipeStore, recipe: RecipeItem): string 
 </head>
 <body class="antialiased selection:bg-koky-green selection:text-white bg-slate-50/40 pb-20 md:pb-0">
   ${GTM_BODY}
-  ${renderNavbar('detail')}
+  ${renderNavbar('detail', totalCount)}
 
   <main class="rp-container py-6 sm:py-10">
     <!-- Breadcrumb visible -->
     <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 text-xs font-poppins text-slate-500">
       <a href="${SITE_ORIGIN}/" class="hover:text-koky-green transition-colors">Inicio</a>
       <span>/</span>
-      <a href="/recetas" class="hover:text-koky-green transition-colors">200 Recetas con Tofu</a>
+      <a href="/recetas" class="hover:text-koky-green transition-colors">${totalCount} Recetas con Tofu</a>
       <span>/</span>
       <span class="text-koky-green font-bold">${escapeHtml(recipe.title)}</span>
     </nav>
 
     <div class="mb-4">
       <a href="/recetas" class="inline-flex items-center gap-1.5 text-xs font-poppins font-bold text-slate-600 hover:text-koky-green transition-colors">
-        ${SVG.arrowLeft}<span>Volver a las 200 recetas</span>
+        ${SVG.arrowLeft}<span>Volver a las ${totalCount} recetas</span>
       </a>
     </div>
 
@@ -1311,7 +1312,7 @@ function renderRecipeDetailHtml(store: RecipeStore, recipe: RecipeItem): string 
           <span class="text-koky-green text-xs font-poppins font-bold uppercase tracking-widest block mb-1">SIGUE COCINANDO CON KOKY</span>
           <h2 id="heading-relacionadas" class="font-poppins font-extrabold text-xl sm:text-2xl text-koky-dark">Recetas Relacionadas con Tofu</h2>
         </div>
-        <a href="/recetas" class="text-xs font-poppins font-bold text-koky-green hover:underline shrink-0">Ver las 200 recetas →</a>
+        <a href="/recetas" class="text-xs font-poppins font-bold text-koky-green hover:underline shrink-0">Ver las ${totalCount} recetas →</a>
       </div>
       <div class="rp-related-grid">
         ${relatedHtml}
@@ -1319,7 +1320,7 @@ function renderRecipeDetailHtml(store: RecipeStore, recipe: RecipeItem): string 
     </section>
   </main>
 
-  ${renderFooter()}
+  ${renderFooter(totalCount)}
 
   <!-- Barra fija móvil para pedido rápido -->
   <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg">
@@ -1367,6 +1368,7 @@ function renderRecipeDetailHtml(store: RecipeStore, recipe: RecipeItem): string 
 }
 
 function renderNotFoundHtml(store: RecipeStore): string {
+  const totalCount = store.recipes.length;
   return `<!DOCTYPE html>
 <html lang="es-CO">
 <head>
@@ -1380,17 +1382,17 @@ function renderNotFoundHtml(store: RecipeStore): string {
   <style>${CUSTOM_CSS}</style>
 </head>
 <body class="bg-slate-50 antialiased">
-  ${renderNavbar('detail')}
+  ${renderNavbar('detail', totalCount)}
   <main class="max-w-xl mx-auto px-4 py-24 text-center">
     <span class="inline-block bg-emerald-100 text-koky-green font-poppins font-bold text-xs px-3 py-1 rounded-full mb-4">Error 404</span>
     <h1 class="font-poppins font-extrabold text-3xl text-koky-dark mb-3">No encontramos esta receta</h1>
-    <p class="text-sm text-slate-600 mb-8 font-inter">Puede que el enlace haya cambiado, pero tenemos 200 recetas con tofu en video esperándote en nuestro recetario oficial.</p>
+    <p class="text-sm text-slate-600 mb-8 font-inter">Puede que el enlace haya cambiado, pero tenemos ${totalCount} recetas con tofu en video esperándote en nuestro recetario oficial.</p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/recetas" class="rp-btn-wa">Ver las 200 recetas con tofu</a>
+      <a href="/recetas" class="rp-btn-wa">Ver las ${totalCount} recetas con tofu</a>
       <a href="${SITE_ORIGIN}/" class="rp-btn-outline">Ir a la tienda Koky</a>
     </div>
   </main>
-  ${renderFooter()}
+  ${renderFooter(totalCount)}
 </body>
 </html>`;
 }
