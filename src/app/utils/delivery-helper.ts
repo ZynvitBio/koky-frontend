@@ -72,8 +72,19 @@ function getColombianHolidays(year: number): Set<string> {
 
 export const COLOMBIAN_HOLIDAYS: string[] = [];
 
+// Días de vacaciones de Koky (sin entregas ni producción; retomamos el 7 de enero de 2027)
+const KOKY_VACATION_DATES = new Set<string>([
+  '2026-12-31',
+  '2027-01-01',
+  '2027-01-02',
+  '2027-01-03',
+  '2027-01-04',
+  '2027-01-05',
+  '2027-01-06',
+]);
+
 /**
- * Retorna true si la fecha corresponde a un fin de semana o festivo en Colombia
+ * Retorna true si la fecha corresponde a un fin de semana, festivo en Colombia o vacaciones de Koky
  */
 export function isWeekendOrHoliday(date: Date): boolean {
   const day = date.getDay();
@@ -84,18 +95,14 @@ export function isWeekendOrHoliday(date: Date): boolean {
   const m = String(date.getMonth() + 1).padStart(2, '0');
   const d = String(date.getDate()).padStart(2, '0');
   const dateStr = `${y}-${m}-${d}`;
-  return holidays.has(dateStr);
+  return holidays.has(dateStr) || KOKY_VACATION_DATES.has(dateStr);
 }
 
 /**
  * Calcula dinámicamente el mensaje del banner de anuncios basado en la fecha y hora de Bogotá.
  */
 export function getDynamicAnnouncementText(): string {
-  if (typeof window === 'undefined') {
-    return 'Pedidos antes de las 8:00 PM se entregan mañana en Bogotá'; // Fallback para SSR
-  }
-
-  // Obtener fecha y hora actual en Bogotá de forma segura
+  // Obtener fecha y hora actual en Bogotá de forma segura (funciona en SSR y navegador)
   const formatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Bogota',
     year: 'numeric',
@@ -114,6 +121,10 @@ export function getDynamicAnnouncementText(): string {
 
   const bogotaNow = new Date(year, month, day, hour);
   const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const monthNames = [
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+  ];
 
   // Buscar dinámicamente el próximo día de entrega disponible
   let deliveryDate = new Date(bogotaNow);
@@ -132,6 +143,22 @@ export function getDynamicAnnouncementText(): string {
     deliveryDate.setDate(deliveryDate.getDate() + 1);
   }
 
+  const deliveryDateStr = `${deliveryDate.getFullYear()}-${String(deliveryDate.getMonth() + 1).padStart(2, '0')}-${String(deliveryDate.getDate()).padStart(2, '0')}`;
+  const todayMidnight = new Date(year, month, day);
+  const deliveryMidnight = new Date(deliveryDate.getFullYear(), deliveryDate.getMonth(), deliveryDate.getDate());
+  const diffDaysNatural = Math.round((deliveryMidnight.getTime() - todayMidnight.getTime()) / (1000 * 60 * 60 * 24));
+
+  const deliveryDayName = dayNames[deliveryDate.getDay()];
+  const deliveryMonthName = monthNames[deliveryDate.getMonth()];
+
+  // Ventana de vacaciones (pedidos que se entregan al retomar el jueves 7 de enero de 2027)
+  if (deliveryDateStr === '2027-01-07') {
+    if (diffDaysNatural === 1) {
+      return `Retomamos entregas mañana (${deliveryDayName} ${deliveryDate.getDate()} de ${deliveryMonthName}) en Bogotá — pedidos antes de las 8:00 PM`;
+    }
+    return `Estamos de vacaciones (31 dic. al 6 ene.). Pedidos hasta el miércoles 6 de enero (8:00 PM) se entregan el ${deliveryDayName} ${deliveryDate.getDate()} de ${deliveryMonthName} en Bogotá`;
+  }
+
   const cutoffDate = new Date(deliveryDate);
   cutoffDate.setDate(deliveryDate.getDate() - 1);
 
@@ -147,14 +174,10 @@ export function getDynamicAnnouncementText(): string {
            cutoffDate.getFullYear() === tom.getFullYear();
   })();
 
-  const deliveryDayName = dayNames[deliveryDate.getDay()];
   const cutoffDayName = dayNames[cutoffDate.getDay()];
 
   if (isToday) {
-    // Si la entrega es mañana (diferencia de 1 día natural)
-    const diffTime = Math.abs(deliveryDate.getTime() - bogotaNow.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-    if (diffDays === 1) {
+    if (diffDaysNatural === 1) {
       return `Pedidos antes de las 8:00 PM se entregan mañana (${deliveryDayName}) en Bogotá`;
     } else {
       return `Pedidos antes de las 8:00 PM se entregan el ${deliveryDayName} en Bogotá`;
@@ -167,7 +190,7 @@ export function getDynamicAnnouncementText(): string {
 }
 
 /**
- * Retorna el nombre del día de entrega estimado de forma amigable (ej: "mañana (viernes)" o "el lunes")
+ * Retorna el nombre del día de entrega estimado de forma amigable (ej: "mañana (viernes)", "el lunes" o "el jueves 7 de enero")
  */
 export function getEstimatedDeliveryDayName(createdAtDate: Date): string {
   const formatter = new Intl.DateTimeFormat('en-US', {
@@ -188,6 +211,10 @@ export function getEstimatedDeliveryDayName(createdAtDate: Date): string {
 
   const bogotaDate = new Date(year, month, day, hour);
   const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const monthNames = [
+    'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'
+  ];
 
   let targetDate = new Date(bogotaDate);
   targetDate.setDate(bogotaDate.getDate() + 1);
@@ -209,9 +236,14 @@ export function getEstimatedDeliveryDayName(createdAtDate: Date): string {
   const targetReset = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
   const diffDays = Math.ceil(Math.abs(targetReset.getTime() - todayReset.getTime()) / (1000 * 60 * 60 * 24));
 
+  const targetDateStr = `${targetDate.getFullYear()}-${String(targetDate.getMonth() + 1).padStart(2, '0')}-${String(targetDate.getDate()).padStart(2, '0')}`;
   const deliveryDayName = dayNames[targetDate.getDay()];
+  const deliveryMonthName = monthNames[targetDate.getMonth()];
+
   if (diffDays === 1) {
     return `mañana (${deliveryDayName})`;
+  } else if (diffDays >= 4 || targetDateStr === '2027-01-07') {
+    return `el ${deliveryDayName} ${targetDate.getDate()} de ${deliveryMonthName}`;
   } else {
     return `el ${deliveryDayName}`;
   }
